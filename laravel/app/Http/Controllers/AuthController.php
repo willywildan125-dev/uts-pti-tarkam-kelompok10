@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
@@ -25,6 +27,33 @@ class AuthController extends Controller
         }
 
         return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+    }
+
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
+    public function register(Request $request)
+    {
+        $data = $request->validate([
+            'Nama_user' => ['required', 'string', 'max:30'],
+            'email'     => ['required', 'email', 'max:30', 'unique:user,email'],
+            'password'  => ['required', 'confirmed', Password::min(8)],
+        ]);
+
+        $user = User::create([
+            'Nama_user' => $data['Nama_user'],
+            'email'     => $data['email'],
+            'password'  => $data['password'], // di-hash otomatis oleh cast 'hashed'
+            'role'      => 'manager',
+            'Id_tim'    => null,
+        ]);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('dashboard');
     }
 
     public function logout(Request $request)

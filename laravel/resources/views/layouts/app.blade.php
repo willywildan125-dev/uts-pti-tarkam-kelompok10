@@ -23,6 +23,9 @@
                     @if (!request()->routeIs('login'))
                         <a href="{{ route('login') }}" class="btn btn-sm btn-light">Login</a>
                     @endif
+                    @if (!request()->routeIs('register'))
+                        <a href="{{ route('register') }}" class="btn btn-sm btn-outline-light">Daftar</a>
+                    @endif
                 @endauth
             </div>
         </div>

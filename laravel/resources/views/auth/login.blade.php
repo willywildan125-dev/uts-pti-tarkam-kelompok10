@@ -28,7 +28,10 @@
                     <button type="submit" class="btn btn-success w-100">Masuk</button>
                 </form>
 
-                <div class="text-center mt-3">
+                <div class="text-center mt-3 small">
+                    Belum punya akun? <a href="{{ route('register') }}" class="text-decoration-none">Daftar sebagai Manager</a>
+                </div>
+                <div class="text-center mt-2">
                     <a href="{{ route('dashboard') }}" class="text-decoration-none small text-secondary">
                         &larr; Kembali ke Dashboard
                     </a>
