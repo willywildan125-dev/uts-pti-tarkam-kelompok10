@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Tarkam Bola')</title>
+    <title>@yield('title', 'Rangga Wayang Cup')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
     <nav class="navbar navbar-dark bg-success mb-4 shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-semibold" href="{{ route('dashboard') }}">⚽ Tarkam Bola</a>
+            <a class="navbar-brand fw-semibold" href="{{ route('dashboard') }}">⚽ Rangga Wayang Cup</a>
             <div class="d-flex align-items-center gap-2">
                 @auth
                     <span class="text-white small me-2 d-none d-sm-inline">

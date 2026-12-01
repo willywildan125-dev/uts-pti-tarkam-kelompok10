@@ -1,12 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Daftar - Tarkam Bola')
+@section('title', 'Daftar - Rangga Wayang Cup')
 
 @section('content')
 <div class="row justify-content-center mt-4">
     <div class="col-md-6 col-lg-4">
         <div class="card shadow-sm border-0">
             <div class="card-body p-4">
-                <h4 class="text-center mb-1">⚽ Tarkam Bola</h4>
+                <h4 class="text-center mb-1">⚽ Rangga Wayang Cup</h4>
                 <p class="text-center text-muted small mb-4">Buat akun baru</p>
 
                 <form method="POST" action="{{ route('register.attempt') }}" novalidate>
@@ -53,14 +53,14 @@
     </div>
 </div>
 @endsection@extends('layouts.app')
-@section('title', 'Daftar - Tarkam Bola')
+@section('title', 'Daftar - Rangga Wayang Cup')
 
 @section('content')
 <div class="row justify-content-center mt-4">
     <div class="col-md-6 col-lg-4">
         <div class="card shadow-sm border-0">
             <div class="card-body p-4">
-                <h4 class="text-center mb-1">⚽ Tarkam Bola</h4>
+                <h4 class="text-center mb-1">⚽ Rangga Wayang Cup</h4>
                 <p class="text-center text-muted small mb-4">Buat akun baru</p>
 
                 <form method="POST" action="{{ route('register.attempt') }}" novalidate>

@@ -1,12 +1,12 @@
 @extends('layouts.app')
-@section('title', 'Login - Tarkam Bola')
+@section('title', 'Login - Rangga Wayang Cup')
 
 @section('content')
 <div class="row justify-content-center mt-4">
     <div class="col-md-6 col-lg-4">
         <div class="card shadow-sm border-0">
             <div class="card-body p-4">
-                <h4 class="text-center mb-1">⚽ Tarkam Bola</h4>
+                <h4 class="text-center mb-1">⚽ Rangga Wayang Cup</h4>
                 <p class="text-center text-muted small mb-4">Masuk sebagai Operator atau Manager Tim</p>
 
                 <form method="POST" action="{{ route('login.attempt') }}" novalidate>

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Dashboard - Tarkam Bola')
+@section('title', 'Dashboard - Rangga Wayang Cup')
 
 @section('content')
 @auth
@@ -16,7 +16,7 @@
 @else
 <div class="alert alert-success d-flex justify-content-between align-items-center shadow-sm mb-4">
     <div>
-        <strong>Selamat datang di Dashboard Tarkam Bola!</strong>
+        <strong>Selamat datang di Dashboard Rangga Wayang Cup!</strong>
         <span class="d-block small">Pantau klasemen tim dan bagan pertandingan secara langsung.</span>
     </div>
 </div>
