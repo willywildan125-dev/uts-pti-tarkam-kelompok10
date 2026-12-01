@@ -1,11 +1,19 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BaganController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\JadwalController;
+use App\Http\Controllers\TimController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/dashboard');
+Route::redirect('/', '/jadwal');
 
+Route::get('/jadwal', JadwalController::class)->name('jadwal');
+Route::get('/bagan', BaganController::class)->name('bagan');
+Route::get('/tim', [TimController::class, 'index'])->name('tim.index');
+
+// halaman lama (klasemen), tetap ada
 Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
 Route::middleware('guest')->group(function () {
