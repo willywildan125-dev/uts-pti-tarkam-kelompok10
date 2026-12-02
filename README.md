@@ -41,7 +41,7 @@ Aplikasi web manajemen turnamen sepak bola **Rangga Wayang Cup** (Project UTS PT
 
 1. **Clone repository**
    ```bash
-   git clone <url-repository>
+   git clone https://github.com/willywildan125-dev/uts-pti-tarkam-kelompok10.git
    cd uts-pti-tarkam-kelompok10
    ```
 
@@ -55,14 +55,18 @@ Aplikasi web manajemen turnamen sepak bola **Rangga Wayang Cup** (Project UTS PT
    ```bash
    cp .env.example .env
    ```
-   Sesuaikan pengaturan database di `.env`:
+   Sesuaikan pengaturan database & session di `.env`:
    ```env
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
-   DB_DATABASE=nama_database
+   DB_DATABASE=tarkam_bola
    DB_USERNAME=root
    DB_PASSWORD=
+
+   SESSION_DRIVER=file
+   QUEUE_CONNECTION=sync
+   CACHE_STORE=file
    ```
 
 4. **Generate application key**
