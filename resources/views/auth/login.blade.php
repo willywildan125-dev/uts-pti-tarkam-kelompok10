@@ -4,10 +4,10 @@
 @section('content')
 <div class="row justify-content-center mt-4">
     <div class="col-md-6 col-lg-4">
-        <div class="card shadow-sm border-0">
+        <div class="card kartu">
             <div class="card-body p-4">
-                <h4 class="text-center mb-1">⚽ Rangga Wayang Cup</h4>
-                <p class="text-center text-muted small mb-4">Masuk sebagai Operator atau Manager Tim</p>
+                <h4 class="text-center fw-bold mb-1">Rangga Wayang Cup</h4>
+                <p class="text-center text-muted small mb-4">Masuk sebagai Operator atau Manajemen Tim</p>
 
                 <form method="POST" action="{{ route('login.attempt') }}" novalidate>
                     @csrf
@@ -25,15 +25,15 @@
                                class="form-control @error('password') is-invalid @enderror">
                         @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                    <button type="submit" class="btn btn-success w-100">Masuk</button>
+                    <button type="submit" class="btn btn-success w-100 fw-semibold">Masuk</button>
                 </form>
 
                 <div class="text-center mt-3 small">
-                    Belum punya akun? <a href="{{ route('register') }}" class="text-decoration-none">Daftar sebagai Manager</a>
+                    Belum punya akun? <a href="{{ route('register') }}" class="text-success fw-semibold text-decoration-none">Buat Akun Manajemen</a>
                 </div>
                 <div class="text-center mt-2">
-                    <a href="{{ route('dashboard') }}" class="text-decoration-none small text-secondary">
-                        &larr; Kembali ke Dashboard
+                    <a href="{{ route('beranda') }}" class="text-decoration-none small text-secondary">
+                        &larr; Kembali ke Beranda
                     </a>
                 </div>
             </div>

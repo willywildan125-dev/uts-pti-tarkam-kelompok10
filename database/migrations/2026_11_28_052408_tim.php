@@ -15,6 +15,7 @@ return new class extends Migration
         $table->integer('id_tim', true);
         $table->string('Nama_tim', 30);
         $table->string('asal', 30);
+        $table->string('logo',255)->nullable;
 });
     }
 
