@@ -1,13 +1,6 @@
 @php
     $kuning = (int) ($pemain->kartu_kuning ?? 0);
     $merah = (int) ($pemain->kartu_merah ?? 0);
-
-    if ($kuning === 0 && $pemain->Sanksi === 'kartu_kuning') {
-        $kuning = 1;
-    }
-    if ($merah === 0 && $pemain->Sanksi === 'kartu_merah') {
-        $merah = 1;
-    }
 @endphp
 
 @if ($kuning > 0 || $merah > 0)

@@ -10,11 +10,14 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'Nama_user' => 'Operator',
-            'email'     => 'operator@gmail.com',
-            'password'  => Hash::make('operator123'),
-            'role'      => 'operator',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'operator@gmail.com'],
+            [
+                'Nama_user' => 'Operator',
+                'password'  => Hash::make('operator123'),
+                'role'      => 'operator',
+                'Id_tim'    => null,
+            ]
+        );
     }
 }
