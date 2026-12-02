@@ -1,92 +1,265 @@
--- ============================================================
--- Database Tarkam Bola (Knockout 12 Tim)
--- Sesuai skema relasi di ERD_SKEMA_BOLA.docx
--- Cara pakai: phpMyAdmin > Import > pilih file ini > Kirim/Go
--- Satu-satunya akun awal: operator@gmail.com (password: "operator123")
--- Akun manajemen tim dibuat oleh operator.
--- ============================================================
+-- phpMyAdmin SQL Dump
+-- version 6.0.0-dev+20261123.5add5a93ad
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost:3306
+-- Generation Time: Dec 02, 2026 at 06:39 AM
+-- Server version: 8.4.3
+-- PHP Version: 8.3.33
 
-CREATE DATABASE IF NOT EXISTS `tarkam_bola` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `tarkam_bola`;
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
-SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS `bertanding`;
-DROP TABLE IF EXISTS `staff`;
-DROP TABLE IF EXISTS `pemain`;
-DROP TABLE IF EXISTS `user`;
-DROP TABLE IF EXISTS `game`;
-DROP TABLE IF EXISTS `tim`;
-SET FOREIGN_KEY_CHECKS = 1;
 
--- ---------- TABEL TIM ----------
-CREATE TABLE `tim` (
-  `id_tim`   INT(8)      NOT NULL AUTO_INCREMENT,
-  `Nama_tim` VARCHAR(30) NOT NULL,
-  `asal`     VARCHAR(30) NOT NULL,
-  PRIMARY KEY (`id_tim`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
 
--- ---------- TABEL USER ----------
-CREATE TABLE `user` (
-  `Id_user`   INT(8)       NOT NULL AUTO_INCREMENT,
-  `Nama_user` VARCHAR(30)  NOT NULL,
-  `password`  VARCHAR(255) NOT NULL,
-  `email`     VARCHAR(30)  NOT NULL,
-  `role`      ENUM('operator','manager') NOT NULL,
-  `Id_tim`    INT(8)       NULL DEFAULT NULL,
-  PRIMARY KEY (`Id_user`),
-  UNIQUE KEY `user_email_unique` (`email`),
-  KEY `user_id_tim_foreign` (`Id_tim`),
-  CONSTRAINT `user_id_tim_foreign` FOREIGN KEY (`Id_tim`) REFERENCES `tim` (`id_tim`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+--
+-- Database: `tarkam_bola`
+--
 
--- ---------- TABEL PEMAIN ----------
-CREATE TABLE `pemain` (
-  `Id_pemain`   INT(8)       NOT NULL AUTO_INCREMENT,
-  `Nama_pemain` VARCHAR(30)  NOT NULL,
-  `Posisi`      VARCHAR(30)  NOT NULL,
-  `No_punggung` INT(3)       NOT NULL,
-  `Status`      ENUM('aktif','cedera','sakit') NOT NULL,
-  `Sanksi`      ENUM('kartu_kuning','kartu_merah') NULL DEFAULT NULL,
-  `Id_tim`      INT(8)       NULL DEFAULT NULL,
-  PRIMARY KEY (`Id_pemain`),
-  UNIQUE KEY `pemain_nama_pemain_unique` (`Nama_pemain`),
-  KEY `pemain_id_tim_foreign` (`Id_tim`),
-  CONSTRAINT `pemain_id_tim_foreign` FOREIGN KEY (`Id_tim`) REFERENCES `tim` (`id_tim`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- --------------------------------------------------------
 
--- ---------- TABEL GAME ----------
-CREATE TABLE `game` (
-  `Id_game`  INT(8)      NOT NULL AUTO_INCREMENT,
-  `Ronde`    INT(2)      NOT NULL,
-  `Jadwal`   DATETIME    NOT NULL,
-  `lapangan` VARCHAR(30) NOT NULL,
-  PRIMARY KEY (`Id_game`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ---------- TABEL STAFF ----------
-CREATE TABLE `staff` (
-  `Id_staff`   INT(8)      NOT NULL AUTO_INCREMENT,
-  `Nama_staff` VARCHAR(30) NOT NULL,
-  `Jabatan`    VARCHAR(30) NOT NULL,
-  `Id_tim`     INT(8)      NULL DEFAULT NULL,
-  PRIMARY KEY (`Id_staff`),
-  KEY `staff_id_tim_foreign` (`Id_tim`),
-  CONSTRAINT `staff_id_tim_foreign` FOREIGN KEY (`Id_tim`) REFERENCES `tim` (`id_tim`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ---------- TABEL BERTANDING ----------
+--
+-- Table structure for table `bertanding`
+--
 CREATE TABLE `bertanding` (
-  `Id_game` INT(8) NOT NULL,
-  `Id_tim`  INT(8) NOT NULL,
-  `Skor`    INT(3) NULL DEFAULT NULL,
-  `Penalti` INT(3) NULL DEFAULT NULL,
-  PRIMARY KEY (`Id_game`,`Id_tim`),
-  KEY `bertanding_id_tim_foreign` (`Id_tim`),
-  CONSTRAINT `bertanding_id_game_foreign` FOREIGN KEY (`Id_game`) REFERENCES `game` (`Id_game`) ON DELETE CASCADE,
-  CONSTRAINT `bertanding_id_tim_foreign` FOREIGN KEY (`Id_tim`) REFERENCES `tim` (`id_tim`) ON DELETE RESTRICT
+  `Id_game` int NOT NULL,
+  `Id_tim` int NOT NULL,
+  `Skor` int DEFAULT NULL,
+  `Penalti` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------- AKUN AWAL (operator) ----------
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `game`
+--
+CREATE TABLE `game` (
+  `Id_game` int NOT NULL,
+  `Ronde` int NOT NULL,
+  `Jadwal` datetime NOT NULL,
+  `lapangan` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `migrations`
+--
+CREATE TABLE `migrations` (
+  `id` int UNSIGNED NOT NULL,
+  `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `batch` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `migrations`
+--
+
+INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
+(1, '2026_12_01_000001_add_logo_to_tim_table', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pemain`
+--
+CREATE TABLE `pemain` (
+  `Id_pemain` int NOT NULL,
+  `Nama_pemain` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `Posisi` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `No_punggung` int NOT NULL,
+  `Status` enum('aktif','cedera','sakit') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `Sanksi` enum('kartu_kuning','kartu_merah') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Id_tim` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `staff`
+--
+CREATE TABLE `staff` (
+  `Id_staff` int NOT NULL,
+  `Nama_staff` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `Jabatan` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `Id_tim` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tim`
+--
+CREATE TABLE `tim` (
+  `id_tim` int NOT NULL,
+  `Nama_tim` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `asal` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `logo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `tim`
+--
+
+INSERT INTO `tim` (`id_tim`, `Nama_tim`, `asal`, `logo`) VALUES
+(7, 'Bali United', 'Bali', 'logos/IW1FBvplxrEVAcLzNadZv4E1jF8Y2XvnnSN6Rxy4.png'),
+(8, 'Borneo FC', 'Borneo', 'logos/Ah7c5GssivVsTUONs7vmt2cyy3gp4xyvobbeyiII.png'),
+(9, 'PSIM', 'Yogyakarta', 'logos/UdPhW6qQj9yCKeRZSWhX2BaObDVP23XzOEEMRHH2.png'),
+(10, 'Persebaya', 'Surabaya', 'logos/izCs4Aok3e17MelWP61t19vsAeQjSjDjskgJSsI3.png'),
+(11, 'Malut United', 'Maluku Utara', 'logos/6cjXDsQF4gz86o2tDOpLsrXiSZIh9vl8d2yzb6II.png'),
+(12, 'Persita', 'Tanggerang', 'logos/Dh0X3W2aUJEWWFU0wyWUUoPFOkG8yjKkP4xllWwy.png'),
+(13, 'Persib', 'Bandung', 'logos/qrcQPecmjDJqYBlHfdf5LZHfRG8jFIOJsaNjCRNL.png');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user`
+--
+CREATE TABLE `user` (
+  `Id_user` int NOT NULL,
+  `Nama_user` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `role` enum('operator','manager') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `Id_tim` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `user`
+--
+
 INSERT INTO `user` (`Id_user`, `Nama_user`, `password`, `email`, `role`, `Id_tim`) VALUES
-(1, 'Operator', '$2y$10$2h6VqvO.t7r6EarIfcm6rOgc0DUV5h6kSMmRNmtMllusvVFpCPKAW', 'operator@gmail.com', 'operator', NULL);
+(1, 'Operator', '$2y$12$5rnOOoEW9yF6292Z48L5.ONj6K.kZJ2RMaYRTmPqm/PS9WDSVO62a', 'operator@gmail.com', 'operator', NULL),
+(3, 'Persib', '$2y$12$zC9G2z2hrakB8X.h8FnxNeQMUCc.JHRIyFoBSapfARXpDz7NAn8w6', 'persib@gmail.com', 'manager', NULL),
+(4, 'persija', '$2y$12$CFcRU1HUUaEtUVRzrS5kC.Jx.1f8NVyMaw1u4eyuxeWoqR8vg2fX.', 'persija@gmail.com', 'manager', NULL);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `bertanding`
+--
+ALTER TABLE `bertanding`
+  ADD PRIMARY KEY (`Id_game`,`Id_tim`),
+  ADD KEY `bertanding_id_tim_foreign` (`Id_tim`);
+
+--
+-- Indexes for table `game`
+--
+ALTER TABLE `game`
+  ADD PRIMARY KEY (`Id_game`);
+
+--
+-- Indexes for table `migrations`
+--
+ALTER TABLE `migrations`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `pemain`
+--
+ALTER TABLE `pemain`
+  ADD PRIMARY KEY (`Id_pemain`),
+  ADD UNIQUE KEY `pemain_nama_pemain_unique` (`Nama_pemain`),
+  ADD KEY `pemain_id_tim_foreign` (`Id_tim`);
+
+--
+-- Indexes for table `staff`
+--
+ALTER TABLE `staff`
+  ADD PRIMARY KEY (`Id_staff`),
+  ADD KEY `staff_id_tim_foreign` (`Id_tim`);
+
+--
+-- Indexes for table `tim`
+--
+ALTER TABLE `tim`
+  ADD PRIMARY KEY (`id_tim`);
+
+--
+-- Indexes for table `user`
+--
+ALTER TABLE `user`
+  ADD PRIMARY KEY (`Id_user`),
+  ADD UNIQUE KEY `user_email_unique` (`email`),
+  ADD KEY `user_id_tim_foreign` (`Id_tim`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `game`
+--
+ALTER TABLE `game`
+  MODIFY `Id_game` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
+
+--
+-- AUTO_INCREMENT for table `migrations`
+--
+ALTER TABLE `migrations`
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `pemain`
+--
+ALTER TABLE `pemain`
+  MODIFY `Id_pemain` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `staff`
+--
+ALTER TABLE `staff`
+  MODIFY `Id_staff` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tim`
+--
+ALTER TABLE `tim`
+  MODIFY `id_tim` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `user`
+--
+ALTER TABLE `user`
+  MODIFY `Id_user` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `bertanding`
+--
+ALTER TABLE `bertanding`
+  ADD CONSTRAINT `bertanding_id_game_foreign` FOREIGN KEY (`Id_game`) REFERENCES `game` (`Id_game`) ON DELETE CASCADE,
+  ADD CONSTRAINT `bertanding_id_tim_foreign` FOREIGN KEY (`Id_tim`) REFERENCES `tim` (`id_tim`) ON DELETE RESTRICT;
+
+--
+-- Constraints for table `pemain`
+--
+ALTER TABLE `pemain`
+  ADD CONSTRAINT `pemain_id_tim_foreign` FOREIGN KEY (`Id_tim`) REFERENCES `tim` (`id_tim`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `staff`
+--
+ALTER TABLE `staff`
+  ADD CONSTRAINT `staff_id_tim_foreign` FOREIGN KEY (`Id_tim`) REFERENCES `tim` (`id_tim`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `user`
+--
+ALTER TABLE `user`
+  ADD CONSTRAINT `user_id_tim_foreign` FOREIGN KEY (`Id_tim`) REFERENCES `tim` (`id_tim`) ON DELETE SET NULL;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
