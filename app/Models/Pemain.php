@@ -82,6 +82,12 @@ class Pemain extends Model
         return (int) ($map[$key]['merah'] ?? 0);
     }
 
+    public function scopeOrderByPosisi($query)
+    {
+        return $query->orderByRaw("CASE LOWER(Posisi) WHEN 'kiper' THEN 1 WHEN 'bek' THEN 2 WHEN 'gelandang' THEN 3 WHEN 'penyerang' THEN 4 ELSE 5 END ASC")
+            ->orderBy('No_punggung');
+    }
+
     public function tim()
     {
         return $this->belongsTo(Tim::class, 'Id_tim', 'id_tim');

@@ -12,7 +12,7 @@ class TimController extends Controller
 {
     public function index()
     {
-        $tims = Tim::with(['pemain' => fn ($q) => $q->orderBy('No_punggung'), 'staff'])
+        $tims = Tim::with(['pemain' => fn ($q) => $q->orderByPosisi(), 'staff'])
             ->orderBy('Nama_tim')
             ->get();
 
@@ -22,7 +22,7 @@ class TimController extends Controller
     public function show(Tim $tim)
     {
         $tim->load([
-            'pemain' => fn ($q) => $q->orderBy('No_punggung'),
+            'pemain' => fn ($q) => $q->orderByPosisi(),
             'staff' => fn ($q) => $q->orderBy('Jabatan'),
         ]);
 

@@ -16,7 +16,7 @@ class TimSayaController extends Controller
 
         if ($tim) {
             $tim->load([
-                'pemain' => fn ($q) => $q->orderBy('No_punggung'),
+                'pemain' => fn ($q) => $q->orderByPosisi(),
                 'staff'  => fn ($q) => $q->orderBy('Jabatan'),
             ]);
         }
