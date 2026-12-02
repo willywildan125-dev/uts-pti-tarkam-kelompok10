@@ -145,7 +145,7 @@
             @if ($isOperator)
                 Pilih tim yang bertanding untuk membuat bagan otomatis (bisa diacak), lalu input skor langsung di bagan.
             @else
-                Tampilan bagan sistem gugur turnamen (view only).
+                Tampilan bagan sistem gugur turnamen.
             @endif
         </div>
     </div>
@@ -323,7 +323,7 @@
 {{-- Khusus Manajemen: tampilkan juga jadwal match (view only) di menu Bagan --}}
 @if ($isManager)
     <div class="mt-5">
-        <h4 class="fw-semibold mb-3">Jadwal Match (View Only)</h4>
+        <h4 class="fw-semibold mb-3">Jadwal Match</h4>
         <div class="row g-3">
             @forelse ($games as $game)
                 @php
