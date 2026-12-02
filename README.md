@@ -7,7 +7,7 @@ Aplikasi web manajemen turnamen sepak bola **Rangga Wayang Cup** (Project UTS PT
 ## Anggota Kelompok (Kelompok 10)
 
 - **Willy Wildan Hapid** — 10124023
-- **Muhamad Nurdin** — 10124022
+- **Muhamad Nurdin** — 10124024
 ---
 
 ## Fitur Utama
