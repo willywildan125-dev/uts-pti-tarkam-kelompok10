@@ -2,119 +2,7 @@
 @section('title', 'Bagan Pertandingan - Rangga Wayang Cup')
 
 @push('styles')
-<style>
-    .bracket-stage {
-        position: relative;
-        overflow-x: auto;
-        padding: 1rem .5rem 1.5rem;
-    }
-    .bracket-grid {
-        position: relative;
-        display: inline-flex;
-        gap: 3.25rem;
-        align-items: stretch;
-        min-width: 100%;
-    }
-    .bracket-lines {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        z-index: 1;
-    }
-    .bracket-col {
-        position: relative;
-        z-index: 2;
-        min-width: 245px;
-        display: flex;
-        flex-direction: column;
-    }
-    .bracket-col-title {
-        text-align: center;
-        font-weight: 700;
-        text-transform: uppercase;
-        font-size: .78rem;
-        letter-spacing: 1px;
-        color: #1b5e2f;
-        margin-bottom: 1rem;
-        padding-bottom: .45rem;
-        border-bottom: 2px solid #e2e8f0;
-    }
-    .bracket-matches {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-around;
-        gap: 1.5rem;
-    }
-    .match-box {
-        background: #fff;
-        border: 1px solid #d9e2ec;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, .06);
-        overflow: hidden;
-    }
-    .match-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: .55rem .85rem;
-        gap: .5rem;
-    }
-    .match-row + .match-row {
-        border-top: 1px solid #eef2f7;
-    }
-    .score-pill {
-        min-width: 40px;
-        text-align: center;
-        background: #f1f5f9;
-        border-radius: 6px;
-        padding: .18rem .45rem;
-        font-weight: 700;
-        font-size: .9rem;
-    }
-    .winner-col {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-    .winner-box {
-        min-width: 200px;
-        background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-        border: 2px solid #1b5e2f;
-        border-radius: 14px;
-        padding: 1.25rem;
-        text-align: center;
-        box-shadow: 0 8px 22px rgba(27, 94, 47, .12);
-    }
-    .team-chip {
-        cursor: pointer;
-        user-select: none;
-    }
-    .team-chip-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: .4rem;
-        background: #f8fafc;
-        color: #1f2937;
-        border: 1.5px solid #cbd5e1;
-        border-radius: 999px;
-        padding: .45rem .95rem;
-        font-weight: 600;
-        font-size: .9rem;
-        transition: all .15s ease;
-    }
-    .team-chip-pill:hover {
-        border-color: #1b5e2f;
-    }
-    .team-chip input:checked + .team-chip-pill {
-        background: #1b5e2f;
-        color: #fff;
-        border-color: #1b5e2f;
-        box-shadow: 0 3px 10px rgba(27, 94, 47, .22);
-    }
-</style>
+<link href="{{ asset('css/bagan.css') }}" rel="stylesheet">
 @endpush
 
 @section('content')
@@ -320,7 +208,7 @@
     @endif
 </div>
 
-{{-- Khusus Manajemen: tampilkan juga jadwal match (view only) di menu Bagan --}}
+{{-- Khusus Manajemen: tampilkan juga jadwal match di menu Bagan --}}
 @if ($isManager)
     <div class="mt-5">
         <h4 class="fw-semibold mb-3">Jadwal Match</h4>

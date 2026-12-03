@@ -2,18 +2,7 @@
 @section('title', 'Beranda - Rangga Wayang Cup')
 
 @push('styles')
-<style>
-    .hero-turnamen {
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow: 0 14px 36px rgba(13, 43, 24, .25);
-    }
-    .hero-turnamen img {
-        width: 100%;
-        height: auto;
-        display: block;
-    }
-</style>
+<link href="{{ asset('css/beranda.css') }}" rel="stylesheet">
 @endpush
 
 @section('content')
